@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupling - Find Your Co-Founder</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">🌙</span>
+    <span id="theme-text">Light Mode</span>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Coupling</h1>
+      <div class="header-right">
+        <div class="user-info">
+          Welcome, <span id="user-name">User</span>
+        </div>
+        <button class="btn-secondary" onclick="signOut()">Sign Out</button>
+      </div>
+    </header>
+
+    <nav class="app-nav">
+      <button class="nav-btn active" data-page="discover">Discover</button>
+      <button class="nav-btn" data-page="matches">Matches</button>
+    </nav>
+
+    <div class="app-content">
+      <!-- Discover Page -->
+      <div id="discover-page" class="page-content">
+        <div class="swipe-container">
+          <div id="card-stack" class="card-stack">
+            <div class="loading">Loading potential matches</div>
+          </div>
+        </div>
+        <div class="swipe-actions" id="swipe-actions" style="display: none;">
+          <button class="swipe-btn reject" onclick="swipe('left')">✕</button>
+          <button class="swipe-btn like" onclick="swipe('right')">♥</button>
+        </div>
+      </div>
+
+      <!-- Matches Page -->
+      <div id="matches-page" class="page-content" style="display: none;">
+        <h2 style="margin-bottom: 24px; color: var(--text-primary);">Your Matches</h2>
+        <div id="matches-container" class="matches-grid">
+          <div class="loading">Loading your matches</div>
+        </div>
+      </div>
+
+      <!-- Chat Page -->
+      <div id="chat-page" class="page-content" style="display: none;">
+        <div class="chat-container">
+          <div class="chat-header">
+            <h2 id="chat-user-name">Chat</h2>
+            <button class="back-btn" onclick="showPage('matches')">← Back to Matches</button>
+          </div>
+          <div id="messages-container" class="messages-container">
+          </div>
+          <div class="chat-input-container">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Type a message..." onkeypress="handleChatKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match Modal -->
+  <div id="match-modal" class="modal">
+    <div class="modal-content">
+      <h2>It's a Match! 🎉</h2>
+      <p>You can now start chatting with your new match!</p>
+      <button class="btn" onclick="closeMatchModal()">Continue Swiping</button>
+      <button class="btn-secondary" onclick="viewMatches()" style="margin-top: 12px; width: 100%; border: none;">View Matches</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+coupling.db
+*.log
+.DS_Store
+.env
